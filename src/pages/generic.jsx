@@ -1,5 +1,4 @@
 import React from 'react'
-import Helmet from 'react-helmet'
 
 import Layout from '../components/layout'
 import HeaderGeneric from '../components/HeaderGeneric'
@@ -9,14 +8,12 @@ class Generic extends React.Component {
   render() {
     return (
       <Layout>
-        <Helmet title="Generic Page Title" />
         <HeaderGeneric />
-        <div id="main">
-          <section id="content" className="main">
-            <span className="image main">
+        <main className="article-main">
+            <span className="image">
               <img src={pic04} alt="" />
             </span>
-            <h2>Magna feugiat lorem</h2>
+            <h2>Magna feugiat</h2>
             <p>
               Donec eget ex magna. Interdum et malesuada fames ac ante ipsum
               primis in faucibus. Pellentesque venenatis dolor imperdiet dolor
@@ -32,11 +29,11 @@ class Generic extends React.Component {
               Praesent rutrum sem diam, vitae egestas enim auctor sit amet.
               Consequat leo mauris, consectetur id ipsum sit amet, fersapien
               risus, commodo eget turpis at, elementum convallis elit enim
-              turpis lorem ipsum dolor sit amet feugiat. Phasellus convallis
+              turpis with a considered rhythm for the content it carries. Phasellus convallis
               elit id ullamcorper pulvinar. Duis aliquam turpis mauris, eu
               ultricies erat malesuada quis. Aliquam dapibus, lacus eget
               hendrerit bibendum, urna est aliquam sem, sit amet est velit quis
-              lorem.
+              the page.
             </p>
             <h2>Tempus veroeros</h2>
             <p>
@@ -50,13 +47,12 @@ class Generic extends React.Component {
               aliquet aliquet lobortis. Ultricies blandit lobortis praesent
               turpis. Adipiscing accumsan adipiscing adipiscing ac lacinia cep.
               Orci blandit a iaculis adipiscing ac. Vivamus ornare laoreet odio
-              vis praesent nunc lorem mi. Erat. Tempus sem faucibus ac id. Vis
+              vis praesent nunc in focus. Erat. Tempus sem faucibus ac id. Vis
               in blandit. Nascetur ultricies blandit ac. Arcu aliquam. Accumsan
               mi eget adipiscing nulla. Non vestibulum ac interdum condimentum
               semper commodo massa arcu.
             </p>
-          </section>
-        </div>
+        </main>
       </Layout>
     )
   }
