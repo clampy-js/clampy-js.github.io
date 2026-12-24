@@ -17,10 +17,4 @@ pnpm develop
 Create the production output with `pnpm build`. The generated `dist/` contains
 the root page, `/generic/`, `404.html`, and the `clampy-js.com` `CNAME` file.
 
-## GitHub Pages rollout
-
-Publishing is intentionally manual for now. Review the `dist/` output, then
-copy it to the repository's configured Pages source when a rollout is approved.
-Keep `dist/CNAME` (and therefore the `clampy-js.com` custom domain) in that
-published artifact. This branch does not change the Pages source or publish
-automatically.
+See [Deploying the website](.github/DEPLOYING.md) for the GitHub Pages rollout.

@@ -1,4 +1,4 @@
-name: Build
+name: Build and deploy Pages
 
 on:
   push:
@@ -12,13 +12,43 @@ jobs:
   production-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
         with:
-          version: 10.8.1
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Verify Pages output
+        run: |
+          test -f dist/index.html
+          test -f dist/generic/index.html
+          test -f dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        with:
+          path: dist
+
+  deploy:
+    if: >-
+      github.repository == 'clampy-js/clampy-js.github.io' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/develop' &&
+      vars.PAGES_DEPLOY_ENABLED == 'true'
+    needs: production-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
