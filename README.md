@@ -18,4 +18,7 @@ Create the production output with `pnpm build`. The generated `dist/` contains
 the root page, `/generic/`, and `404.html`. The public site is hosted at
 [clampy-js.github.io](https://clampy-js.github.io/).
 
+The site follows the operating system theme by default. The header button lets
+visitors switch themes and remembers their choice.
+
 See [Deploying the website](.github/DEPLOYING.md) for the GitHub Pages rollout.
