@@ -14,7 +14,7 @@ const frameworks = [
   { id: 'vue', name: 'Vue', icon: faVuejs, color: '#55ba8b', copy: 'A Vue directive with global defaults you can override to fit your system.', link: 'https://github.com/clampy-js/vue-clampy/blob/master/README.md', detail: 'directive included' },
 ]
 
-const benchmarkUrl = 'https://github.com/clampy-js/clampy/blob/v2.0.0/tools/benchmark-clamp.mjs'
+const benchmarkUrl = 'https://github.com/clampy-js/clampy/blob/7e966fc826dbf710c5f463a1eaa2391ed886ffe4/tools/benchmark-clamp.mjs'
 
 const FrameworkCard = ({ framework }) => (
   <article id={framework.id} className="framework-card">
@@ -39,30 +39,42 @@ const Index = () => (
           <p className="hero-lede">Clampy 2.0 adds opt-in binary search for fast multiline truncation of long plain text.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
-            <a className="quiet-link" href="#about">See the options <span aria-hidden="true">↓</span></a>
+            <a className="quiet-link" href="#about">CSS or Clampy? <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure className="hero-stage benchmark">
-          <p className="benchmark-figure">~850×<span> faster</span></p>
+          <p className="benchmark-figure">~800×<span> faster</span></p>
           <dl className="benchmark-times">
-            <div><dt>Linear search</dt><dd>2.47 s</dd></div>
-            <div><dt>Binary search</dt><dd>2.9 ms</dd></div>
+            <div><dt>Clampy linear</dt><dd>2.39 s</dd></div>
+            <div><dt>Clampy binary</dt><dd>3.0 ms</dd></div>
+            <div><dt>Native CSS</dt><dd>2.3 ms</dd></div>
           </dl>
-          <figcaption>Local Chromium benchmark, 2,000 words clamped to two lines. Same output, with 27 height reads instead of 5,995. Short text may see little or no gain.</figcaption>
-          <a className="benchmark-link" href={benchmarkUrl}>View the benchmark script <span aria-hidden="true">↗</span></a>
+          <figcaption>
+            <p>Binary vs. linear Clampy for 2,000 words clamped to two lines in Chromium. Both returned the same HTML. Native CSS was faster and only changed what was visible.</p>
+            <a className="benchmark-link" href={benchmarkUrl}>View the benchmark script <span aria-hidden="true">↗</span></a>
+          </figcaption>
         </figure>
       </section>
 
       <section id="about" className="intro-section section-wrap release-options" aria-labelledby="options-title">
+        <h2 id="options-title">Why use Clampy?</h2>
         <div className="intro-grid">
-          <div className="intro-copy">
-            <h2 id="options-title">Two opt-in options</h2>
-            <p>Choose <code>search: 'binary'</code> when shortening plain text can’t make it taller. The default is still linear search, and nested markup keeps the linear path.</p>
-            <p>Add <code>reportDidClamp: true</code> to get a boolean for showing a “Read more” button only when text was cut.</p>
-            <a className="text-link" href="https://github.com/clampy-js/clampy/tree/v2.0.0#readme">Read the v2 docs <span aria-hidden="true">↗</span></a>
+          <div className="clamp-choice">
+            <h3>Use CSS for a visual ellipsis</h3>
+            <p>Start here if you only want to show two lines. The browser handles the layout, keeps the full text in the DOM, and needs no JavaScript.</p>
+            <div className="code-window">
+              <pre><code><em>.summary</em>{" {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: "}<strong>2</strong>{";\n  overflow: hidden;\n}"}</code></pre>
+            </div>
+            <a className="text-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp">CSS line-clamp on MDN <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="code-window">
-            <pre><code>{"import { clamp }\n  from '@clampy-js/clampy'\n\nconst { didClamp } = "}<em>clamp</em>{"(element, {\n  clamp: "}<strong>{"'2'"}</strong>{",\n  search: "}<strong>{"'binary'"}</strong>{",\n  reportDidClamp: "}<strong>true</strong>{",\n})\n\nreadMore.hidden = !didClamp"}</code></pre>
+          <div className="clamp-choice">
+            <h3>Use Clampy for the excerpt</h3>
+            <p>Get the original and truncated HTML back so readers can expand an excerpt without running Clampy again. Prefer sentence or word boundaries, and show “Read more” only when <code>didClamp</code> is true.</p>
+            <div className="code-window">
+              <pre><code><em>clamp</em>{"(element, {\n  clamp: "}<strong>{"'2'"}</strong>{",\n  search: "}<strong>{"'binary'"}</strong>{",\n  reportDidClamp: "}<strong>true</strong>{",\n})"}</code></pre>
+            </div>
+            <p>Opt into binary search for plain text that can’t get taller as you shorten it. Linear search is still the default and handles nested markup.</p>
+            <a className="text-link" href="https://github.com/clampy-js/clampy/tree/v2.0.0#readme">Read the Clampy v2 docs <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
