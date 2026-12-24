@@ -14,6 +14,8 @@ const frameworks = [
   { id: 'vue', name: 'Vue', icon: faVuejs, color: '#55ba8b', copy: 'A Vue directive with global defaults you can override to fit your system.', link: 'https://github.com/clampy-js/vue-clampy/blob/master/README.md', detail: 'directive included' },
 ]
 
+const benchmarkUrl = 'https://github.com/clampy-js/clampy/blob/v2.0.0/tools/benchmark-clamp.mjs'
+
 const FrameworkCard = ({ framework }) => (
   <article id={framework.id} className="framework-card">
     <div className="framework-card-top">
@@ -31,39 +33,45 @@ const Index = () => (
     <Header />
     <Nav />
     <main>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero release-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="section-note">A tiny truncation primitive</p>
-          <h1 id="hero-title">Clamp the overflow.</h1>
-          <p className="hero-lede">Multiline ellipsis truncation for the interfaces you already love — and the ones you are still building.</p>
+          <h1 id="hero-title">Less text.<br />Less waiting.</h1>
+          <p className="hero-lede">Clampy 2.0 adds opt-in binary search for fast multiline truncation of long plain text.</p>
           <div className="hero-actions">
-            <a className="button button-dark" href="https://github.com/clampy-js/clampy/blob/master/README.md">Read the docs <span>↗</span></a>
-            <a className="quiet-link" href="#about">See how it works <span>↓</span></a>
+            <a className="button button-dark" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+            <a className="quiet-link" href="#about">See the options <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div className="hero-stage" data-ui>
-          <div className="stage-label"><span className="status-dot"></span> live specimen</div>
-          <div className="code-window">
-            <div className="code-window-bar"><span></span><span></span><span></span><b>example.js</b></div>
-            <pre><code><em>clampy</em>(element, {'{'}<br />  lines: <strong>3</strong>,<br />  ellipsis: <strong>true</strong><br />{'}'})</code></pre>
-            <div className="result-row"><span>result</span><p>Clampy keeps your copy readable when…</p></div>
-          </div>
-          <div className="hero-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p className="stage-caption">One small utility. A much calmer interface.</p>
-        </div>
+        <figure className="hero-stage benchmark">
+          <p className="benchmark-figure">~850×<span> faster</span></p>
+          <dl className="benchmark-times">
+            <div><dt>Linear search</dt><dd>2.47 s</dd></div>
+            <div><dt>Binary search</dt><dd>2.9 ms</dd></div>
+          </dl>
+          <figcaption>Local Chromium benchmark, 2,000 words clamped to two lines. Same output, with 27 height reads instead of 5,995. Short text may see little or no gain.</figcaption>
+          <a className="benchmark-link" href={benchmarkUrl}>View the benchmark script <span aria-hidden="true">↗</span></a>
+        </figure>
       </section>
 
-      <section id="about" className="intro-section section-wrap">
-        <div className="section-note">/ overview</div>
+      <section id="about" className="intro-section section-wrap release-options" aria-labelledby="options-title">
         <div className="intro-grid">
-          <h2>Text should stop<br /><span>before the layout does.</span></h2>
-          <div className="intro-copy"><p>Clampy-js is a simple but effective library to truncate multiline text by adding an ellipsis at the end.</p><p>Keep cards, feeds, menus, and product copy on speaking terms with the screen they live in.</p></div>
+          <div className="intro-copy">
+            <h2 id="options-title">Two opt-in options</h2>
+            <p>Choose <code>search: 'binary'</code> when shortening plain text can’t make it taller. The default is still linear search, and nested markup keeps the linear path.</p>
+            <p>Add <code>reportDidClamp: true</code> to get a boolean for showing a “Read more” button only when text was cut.</p>
+            <a className="text-link" href="https://github.com/clampy-js/clampy/tree/v2.0.0#readme">Read the v2 docs <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="code-window">
+            <pre><code>{"import { clamp }\n  from '@clampy-js/clampy'\n\nconst { didClamp } = "}<em>clamp</em>{"(element, {\n  clamp: "}<strong>{"'2'"}</strong>{",\n  search: "}<strong>{"'binary'"}</strong>{",\n  reportDidClamp: "}<strong>true</strong>{",\n})\n\nreadMore.hidden = !didClamp"}</code></pre>
+          </div>
         </div>
-        <div className="principles" aria-label="Clampy principles"><div><strong>•</strong><span>Readable by default</span></div><div><strong>•</strong><span>Works across frameworks</span></div><div><strong>•</strong><span>Made for real content</span></div></div>
       </section>
 
-      <section className="demo-section" aria-labelledby="demo-title">
-        <div className="section-wrap demo-heading"><div className="section-note">/ the live idea</div><h2 id="demo-title">Give every sentence<br /><span>a graceful exit.</span></h2><p>Move through the states. The copy stays useful; the interface stays intact.</p></div>
+      <section id="demo" className="demo-section" aria-labelledby="demo-title">
+        <div className="section-wrap demo-heading">
+          <h2 id="demo-title">Try binary search</h2>
+          <p>Set a line limit. Clampy measures the rendered text and cuts it to fit.</p>
+        </div>
         <ClampDemo />
       </section>
 
