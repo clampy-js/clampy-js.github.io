@@ -28,7 +28,7 @@ class Template extends React.Component {
 
     return (
       <div className={`body ${this.state.loading}`}>
-        <div id="wrapper">
+        <div id="wrapper" className="site-shell">
           {children}
           <Footer />
         </div>
