@@ -1,6 +1,7 @@
 import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPaypal } from '@fortawesome/free-brands-svg-icons'
+import { donationUrl } from '../donation'
 
 const Footer = () => (
   <footer id="footer" className="site-footer">
@@ -12,7 +13,7 @@ const Footer = () => (
       </div>
       <div>
         <p>Clampy-js is not free to develop. You can help these projects and say “thank you” with a small donation.</p>
-        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EZ3DPQWMXPZW4&source=url" className="button"><FontAwesomeIcon icon={faPaypal} /> Make a donation</a>
+        <a href={donationUrl} className="button"><FontAwesomeIcon icon={faPaypal} /> Make a donation</a>
       </div>
     </div>
     <div className="footer-bottom">
