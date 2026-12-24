@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@clampy-js/clampy':
+        specifier: 2.0.0
+        version: 2.0.0
       '@fortawesome/fontawesome-svg-core':
         specifier: 7.3.1
         version: 7.3.1
@@ -38,6 +41,10 @@ importers:
         version: 8.4.5(sass@1.109.0)
 
 packages:
+
+  '@clampy-js/clampy@2.0.0':
+    resolution: {integrity: sha512-UffgT0U8Wfbd0GflX6u3xLiw9tkk/8SWJFT6T77bMtm9lhNQmAfUh+aF66PgVIX/TSBJzKJtEOvmNYTT34Nvxg==}
+    engines: {node: '>=18.0.0'}
 
   '@fortawesome/fontawesome-common-types@7.3.1':
     resolution: {integrity: sha512-k0C0sdHmZtAo6dRDtd1Z/qcpyHbL0CKsjV8seMY/21xGhY5Wsv0XRmiI/xEEH4y2c9b1+jvgNs/3EqhV27yUEA==}
@@ -462,6 +469,8 @@ packages:
         optional: true
 
 snapshots:
+
+  '@clampy-js/clampy@2.0.0': {}
 
   '@fortawesome/fontawesome-common-types@7.3.1': {}
 
