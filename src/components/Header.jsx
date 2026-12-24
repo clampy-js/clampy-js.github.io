@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
 import logo from '../assets/images/logo.svg'
+import { donationUrl } from '../donation'
 
 const ThemeToggle = () => {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
@@ -37,7 +38,10 @@ const Header = () => (
     </a>
     <div className="header-tools">
       <span className="header-note">multiline truncation, made simple</span>
-      <ThemeToggle />
+      <div className="header-actions">
+        <a className="header-donate" href={donationUrl}>Donate</a>
+        <ThemeToggle />
+      </div>
     </div>
   </header>
 )
