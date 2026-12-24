@@ -15,6 +15,7 @@ pnpm develop
 ```
 
 Create the production output with `pnpm build`. The generated `dist/` contains
-the root page, `/generic/`, `404.html`, and the `clampy-js.com` `CNAME` file.
+the root page, `/generic/`, and `404.html`. The public site is hosted at
+[clampy-js.github.io](https://clampy-js.github.io/).
 
 See [Deploying the website](.github/DEPLOYING.md) for the GitHub Pages rollout.

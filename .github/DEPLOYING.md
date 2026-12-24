@@ -4,7 +4,7 @@ Pull requests build the site without deploying. Pushes to `develop` build and up
 
 ## Enable deployment
 
-1. Decide which domain to serve. If you keep `clampy-js.com`, confirm its DNS is configured for GitHub Pages. To use `clampy-js.github.io`, remove the custom domain in the repository's Pages settings.
+1. Leave **Custom domain** empty in the repository's Pages settings. The site uses `https://clampy-js.github.io/`.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. In **Settings → Secrets and variables → Actions → Variables**, set `PAGES_DEPLOY_ENABLED` to `true`.
 4. Push to `develop`. Check the deployment URL in the workflow, then test the home page, `/generic/`, and a missing page.
